@@ -65,6 +65,7 @@ class _RecipePageState extends State<RecipePage> {
               ),
             ),
 
+
             RecipeImage(image: recipe!.img),
             const SizedBox(height: 20),
             Padding(padding: EdgeInsets.symmetric(horizontal: 20),

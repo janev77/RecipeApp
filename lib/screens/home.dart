@@ -4,6 +4,8 @@ import 'package:lab_2/models/recipe_model.dart';
 import 'package:lab_2/services/APIService.dart';
 import 'package:lab_2/widgets/category_grid.dart';
 
+import '../main.dart';
+
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
@@ -17,6 +19,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   List<Category> _categoryList = [];
   List<Category> _filteredCategory = [];
+
   String _searchQuery = '';
   bool _isSearching = false;
   final TextEditingController _searchController = TextEditingController();
@@ -27,6 +30,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   void initState() {
     super.initState();
+    initNotifications();
     _loadCategoryList();
   }
 
@@ -34,36 +38,67 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(
-          widget.title,
-          style: TextStyle(fontSize: 18),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 10),
-            child: ElevatedButton(
-              onPressed: _openRandomRecipe,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green,
-                foregroundColor: Colors.white,
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+        appBar: AppBar(
+          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+
+              Text(
+                widget.title,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+
+              Padding(padding: EdgeInsets.symmetric(horizontal: 25.0)),
+
+              ElevatedButton(
+                onPressed: _openRandomRecipe,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+                child: const Text(
+                  "Random recipe",
+                  style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
-              child: const Text(
-                "Give me random recipe",
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
-          )
-
-        ],
 
 
-      ),
+              Padding(padding: EdgeInsets.symmetric(horizontal: 25.0)),
+
+              GestureDetector(
+                onTap: () {
+                  Navigator.pushNamed(context, "/wishlist");
+                },
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.favorite_border,
+                      size: 28,
+                      color: Colors.white,
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      "Wishlist",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+          centerTitle: true,
+        ),
+
         body: _isLoading
             ? const Center(child: CircularProgressIndicator())
             : Column(

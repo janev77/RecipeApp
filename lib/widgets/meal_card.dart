@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lab_2/models/meal_model.dart';
+import 'package:lab_2/providers/wishlist_provider.dart';
+import 'package:provider/provider.dart';
 
 class MealCard extends StatelessWidget {
   final Meal meal;
@@ -19,20 +21,56 @@ class MealCard extends StatelessWidget {
           padding: const EdgeInsets.all(0),
           child: Column(
             children: [
-              Expanded(
-                flex: 5,
+              AspectRatio(
+                aspectRatio: 3 / 2,
                 child: ClipRRect(
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(20),
                     topRight: Radius.circular(20),
                   ),
-                  child: Image.network(
-                    meal.img,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
+                  child: Stack(
+                    children: <Widget>[
+
+                      Image.network(
+                        meal.img,
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                        height: double.infinity,
+                      ),
+                      Container(
+                        // width: 40,
+                        // height: 40,
+                        // color: Colors.white,
+                        color: Colors.black.withValues(alpha: 0.3),
+                        alignment: Alignment.topRight,
+                        child: IconButton(
+                          onPressed: () {
+                            final wishlist = Provider.of<WishlistProvider>(context, listen: false);
+
+                            if (wishlist.isInWishlist(meal)) {
+                              wishlist.removeMeal(meal);
+                            } else {
+                              wishlist.addMeal(meal);
+                            }
+                          },
+                          icon: Consumer<WishlistProvider>(
+                            builder: (context, wishlist, child) {
+                              final isFav = wishlist.isInWishlist(meal);
+                              return Icon(
+                                isFav ? Icons.favorite : Icons.favorite_border_outlined,
+                                color: isFav ? Colors.red : Colors.white,
+                                size: 30,
+                              );
+                            },
+                          ),
+                        ),
+
+                      ),
+                    ],
                   ),
                 ),
               ),
+
 
               const SizedBox(height: 20),
               SingleChildScrollView(
@@ -47,6 +85,8 @@ class MealCard extends StatelessWidget {
               ),
 
               Divider(),
+              const SizedBox(height: 15),
+
               ElevatedButton(
                 onPressed: () {
                   Navigator.pushNamed(context, "/recipe", arguments: meal);
@@ -62,12 +102,16 @@ class MealCard extends StatelessWidget {
                 child: const Text("View recipe", style: TextStyle(fontWeight: FontWeight.bold),),
               ),
 
-              SizedBox(height: 10),
 
             ],
           ),
         ),
       ),
     );
+  }
+
+  void addToWishlist() {
+    //TO
+
   }
 }
